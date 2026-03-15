@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering Reservation and Ordering System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Trebuchet MS', 'Arial', sans-serif;
+      background: url('cat.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .main-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      box-shadow: 0 8px 40px rgba(239,114,1,0.17), 0 2px 16px #1a215502;
+      width: 99vw;
+      max-width: 385px;
+      padding: 38px 32px 28px 32px;
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 3px solid #ffd166;
+    }
+    .main-heading {
+      font-size: 1.73rem;
+      font-weight: 900;
+      color: #d13f06;
+      margin-bottom: 16px;
+      text-align: center;
+      text-shadow: 0 3px 18px #f38c008a;
+      letter-spacing: 0.01rem;
+    }
+    .register-section {
+      width: 100%;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #ffe6b3 0%, #ffe8d6 100%);
+      border-radius: 12px;
+      padding: 15px 18px;
+      box-shadow: 0 2px 8px #ffd16613;
+    }
+    .register-section.login {
+      background: linear-gradient(90deg,#ffe8d6 0%, #ffe9f2 100%);
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #185799;
+      margin-bottom: 13px;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .role-options {
+      display: flex; gap: 25px; margin-bottom: 10px;
+      justify-content: center;
+    }
+    .role-options label {
+      cursor: pointer; font-weight: 600; color: #b94513;
+      font-size: 1rem;
+      transition: color 0.14s;
+    }
+    .role-options input[type="radio"] {
+      margin-right: 6px;
+      accent-color: #ff8c00;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+    input[type="email"], input[type="password"] {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1.8px solid #ffd166;
+      background: #fffbea;
+      font-size: 1.06rem;
+      margin-top: 4px;
+      margin-bottom: 4px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    input:focus {
+      border-color: #ff6500;
+    }
+    .action-btn {
+      background: linear-gradient(90deg, #ff8c00 0%, #fa8147 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 1.07rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      margin-bottom: 7px;
+      box-shadow: 0 2px 8px #ff9f0c2a;
+      letter-spacing: 0.02em;
+      transition: background 0.16s, transform 0.13s;
+    }
+    .action-btn:hover {
+      background: linear-gradient(90deg, #fa8147 0%, #ff8c00 100%);
+      transform: scale(1.03);
+    }
+    .alt-action {
+      font-size: 0.98rem;
+      color: #5d3131;
+      text-align: center;
+      margin-top: 9px;
+    }
+    .divider {
+      width: 70%;
+      height: 1.5px;
+      background: linear-gradient(to right, #ffb366, #fff3e1, #ffb366);
+      border: none;
+      margin: 25px auto 18px auto;
+      border-radius: 2px;
+    }
+    #message {
+      min-height: 19px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+    @media (max-width: 420px) {
+      .main-box { padding: 19px 5vw; }
+      .main-heading { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body class="index-page">
+  <div class="main-box index-main-box">
+    <div class="main-heading">
+      <i class="fa-solid fa-utensils"></i><br/>
+      Catering Reservation<br>and Ordering System
+    </div>
+
+    <!-- Register Section -->
+    <form class="register-section" id="register-form" onsubmit="return false;">
+      <div class="section-title">
+        <i class="fa-solid fa-user-plus"></i> Register
+      </div>
+      <div class="role-options">
+        <label><input type="radio" name="role" value="user" checked> User</label>
+        <label><input type="radio" name="role" value="admin"> Admin</label>
+      </div>
+      <div class="form-row">
+        <label for="register-email">Email:</label>
+        <input type="email" id="register-email" autocomplete="username" name="email" required>
+      </div>
+      <div class="form-row">
+        <label for="register-password">Password:</label>
+        <input type="password" id="register-password" autocomplete="new-password" name="password" required>
+      </div>
+      <button type="button" class="action-btn" id="register-btn">Register</button>
+    </form>
+
+    <div class="divider"></div>
+
+    <!-- Login Section -->
+    <form class="register-section login" id="login-form" onsubmit="return false;">
+      <div class="section-title">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </div>
+      <div class="form-row">
+        <label for="login-email">Email:</label>
+        <input type="email" id="login-email" autocomplete="username" name="email" required>
+      </div>
+      <div class="form-row">
+        <label for="login-password">Password:</label>
+        <input type="password" id="login-password" autocomplete="current-password" name="password" required>
+      </div>
+      <button type="button" class="action-btn" id="login-btn">Login</button>
+    </form>
+
+    <!-- Status message -->
+    <div id="message"></div>
+
+    <div class="alt-action">
+      <i class="fa-solid fa-lightbulb"></i> Already registered? Just login above!
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+  <!-- App script -->
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHlQg57t0sBZ9BXYjydkv8qi3TfqBiUCk",
+      authDomain: "cattering-system.firebaseapp.com",
+      projectId: "cattering-system",
+      storageBucket: "cattering-system.appspot.com",
+      messagingSenderId: "1054711753214",
+      appId: "1:1054711753214:web:9b0b818e758ba90a03c78af",
+      measurementId: "G-GJ9JLYELF"
+    };
+
+    // Initialize Firebase app
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const storage = firebase.storage();
+
+    const messageEl = document.getElementById('message');
+
+    // Register button event
+    document.getElementById("register-btn").addEventListener("click", async () => {
+      const email = document.getElementById("register-email").value.trim();
+      const password = document.getElementById("register-password").value.trim();
+      const role = document.querySelector('input[name="role"]:checked').value;
+
+      if (!email || !password) {
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'Email and password are required.';
+        return;
+      }
+      if (password.length < 6) {
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      try {
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        await db.collection('users').doc(userCredential.user.uid).set({ role });
+        messageEl.style.color = 'green';
+        messageEl.textContent = "Registration successful! Please log in.";
+      } catch (error) {
+        messageEl.style.color = 'red';
+        messageEl.textContent = error.message;
+      }
+    });
+
+    // Login button event
+    document.getElementById("login-btn").addEventListener("click", async () => {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value.trim();
+
+      if (!email || !password) {
+        messageEl.style.color = 'red';
+        messageEl.textContent = 'Email and password are required.';
+        return;
+      }
+
+      try {
+        const userCredential = await auth.signInWithEmailAndPassword(email, password);
+        const userDoc = await db.collection('users').doc(userCredential.user.uid).get();
+        const role = userDoc.exists ? userDoc.data().role : 'user'; // fallback user
+
+        messageEl.style.color = 'green';
+        messageEl.textContent = "Login successful! Redirecting...";
+
+        setTimeout(() => {
+          if (role === 'admin') {
+            window.location.href = "admin-dashboard.html";
+          } else {
+            window.location.href = "user-dashboard.html";
+          }
+        }, 1000);
+      } catch (error) {
+        messageEl.style.color = 'red';
+        messageEl.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

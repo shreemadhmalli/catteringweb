@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard – Catering System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Trebuchet MS', 'Arial', sans-serif;
+      background: url('cat.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      padding: 40px 0;
+      justify-content: center;
+    }
+    .main-box {
+      width: 98vw;
+      max-width: 1080px;
+      background: rgba(255,255,255,0.91);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px #ea800313, 0 2px 16px #1a215502;
+      padding: 32px 38px 40px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 3px solid #ffd166;
+    }
+    .profile-header {
+      margin-bottom: 28px;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .profile-btn {
+      background: #e5ebf7;
+      border-radius: 50%;
+      padding: 20px 26px;
+      color: #185799;
+      font-size: 4.1rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 20px #95a8ca33;
+      transition: box-shadow 0.21s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .profile-btn span {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: #1b3968;
+      text-shadow: 0 1px 10px #c9dbef36;
+    }
+    .profile-btn:hover {
+      box-shadow: 0 5px 26px #1857995e;
+    }
+    .main-area {
+      width: 100%;
+      display: flex;
+      gap: 2.6rem;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .orders-panel {
+      flex: 2 2 600px;
+      background: #fff;
+      border-radius: 13px;
+      padding: 30px 22px 28px 22px;
+      box-shadow: 0 4px 18px #b7c5d733;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+    .section-title {
+      font-size: 1.30rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #184572;
+      display: flex; align-items: center; gap: 0.65rem;
+    }
+    .order-list {
+      display: flex; flex-direction: column; gap: 1.18rem;
+    }
+    .order-card {
+      background: #f6f8fc;
+      padding: 1.1rem 1.15rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px #aac4;
+      border-left: 7px solid #185799;
+      font-size: 1rem;
+      user-select: none;
+    }
+    .upload-panel {
+      flex: 1 1 390px;
+      background: #f4f9fd;
+      border-radius: 13px;
+      padding: 32px 22px 26px 22px;
+      box-shadow: 0 4px 20px #ffad4b23;
+      user-select: none;
+    }
+    .upload-panel form { display: flex; flex-direction: column; }
+    input, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.57em;
+      margin-bottom: 0.93rem;
+      border-radius: 6px;
+      border: 1.8px solid #b3c6e7;
+      outline-offset: 2px;
+      transition: border-color 0.18s;
+    }
+    input:focus, textarea:focus { border-color: #ff6600; }
+    button {
+      background: linear-gradient(90deg,#ff8c00,#ffa73f);
+      color: white;
+      border: none;
+      padding: 0.62em 0;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #ffad4b;
+      letter-spacing: 0.02em;
+      transition: background 0.22s, transform 0.18s;
+      user-select: none;
+    }
+    button:hover { background: linear-gradient(90deg,#ffa73f,#ff8c00); transform: scale(1.04);}
+    #message {
+      min-height: 20px;
+      font-weight: 600;
+      color: #222;
+      margin-top: -4px;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 950px) {
+      .main-area { flex-direction: column; align-items: stretch; gap: 2rem; }
+      .upload-panel, .orders-panel { max-width: 100%; min-width: 0; }
+    }
+    @media (max-width: 570px) {
+      .main-box { padding: 16px 3vw; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-box">
+    <div class="profile-header">
+      <button class="profile-btn" onclick="location.href='profile.html'" aria-label="My Profile">
+        <i class="fa-solid fa-user-circle"></i>
+        <span>My Profile</span>
+      </button>
+    </div>
+
+    <div class="main-area">
+      <section class="orders-panel" aria-label="View All Orders">
+        <div class="section-title"><i class="fa-solid fa-list-ul"></i> View All Orders</div>
+        <div class="order-list" id="all-orders">Loading orders...</div>
+      </section>
+      <script>
+// Dummy orders with square images
+const dummyOrders = [
+  { id: "ORD001", name: "Order 1", price: 50, img: "bir.png.webp" },
+  { id: "ORD002", name: "Order 2", price: 75, img: "cold.png.webp" },
+  { id: "ORD003", name: "Order 3", price: 60, img: "mush.png.webp" },
+  { id: "ORD004", name: "Order 4", price: 90, img: "pan.png.webp" }
+];
+
+const allOrdersDiv = document.getElementById("all-orders");
+allOrdersDiv.innerHTML = ""; // Clear existing content
+
+dummyOrders.forEach(order => {
+  const orderCard = document.createElement("div");
+  orderCard.className = "order-card";
+  orderCard.innerHTML = `
+    <div style="display:flex; align-items:center; gap:12px;">
+      <img src="${order.img}" alt="${order.name}" style="width:80px; height:80px; object-fit:cover; border-radius:8px;"/>
+      <div>
+        <div><b>${order.name}</b></div>
+        <div>Price: ₹${order.price}</div>
+        <div>Order ID: ${order.id}</div>
+      </div>
+    </div>
+  `;
+  allOrdersDiv.appendChild(orderCard);
+});
+</script>
+
+
+      <section class="upload-panel" aria-label="Upload Product">
+        <div class="section-title"><i class="fa-solid fa-upload"></i> Upload Product</div>
+        <form id="product-form">
+          <input type="text" id="product-name" placeholder="Product Name" required />
+          <textarea id="product-description" placeholder="Product Description" required></textarea>
+          <input type="number" id="product-price" placeholder="Price (₹)" min="1" required />
+          <input type="text" id="product-type" placeholder="Type (Food/Beverage)" required />
+          <input type="file" id="product-image" accept="image/*" required />
+          <button type="submit">Upload Product</button>
+        </form>
+        <p id="message"></p>
+      </section>
+    </div>
+  </div>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

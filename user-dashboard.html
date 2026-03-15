@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Dashboard - Catering System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+      background: url('cat.png') no-repeat center center fixed;
+      background-size: cover;
+      display:flex; justify-content:center; align-items:flex-start;
+      padding:40px 0;
+    }
+    .main-box {
+      background: rgba(255,255,255,0.92);
+      border-radius:22px;
+      box-shadow: 0 8px 40px rgba(239,114,1,0.17),0 2px 16px #1a215502;
+      width:95vw; max-width:1200px;
+      display:flex; border:3px solid #ffd166;
+      min-height:80vh;
+    }
+    /* Sidebar */
+    #sidebar {
+      background:#2f3d4a; width:220px;
+      border-top-left-radius:22px; border-bottom-left-radius:22px;
+      padding-top:30px; display:flex; flex-direction:column;
+      color:#fff; box-shadow: inset -3px 0 7px rgba(0,0,0,0.15);
+    }
+    #sidebar h2 {
+      text-align:center; font-weight:700; margin-bottom:30px;
+      letter-spacing:1.2px; user-select:none; font-size:1.4rem;
+    }
+    #sidebar button {
+      background:none; border:none; color:#ccc;
+      padding:18px 25px; font-size:1rem;
+      cursor:pointer; text-align:left;
+      display:flex; align-items:center; gap:12px;
+      transition: background 0.3s, color 0.3s;
+      user-select:none;
+    }
+    #sidebar button:hover, #sidebar button.active { background:#1c262f; color:#ffa500; }
+    #sidebar button i { font-size:1.2rem; }
+    /* Content area */
+    #content { flex-grow:1; padding:30px 40px; overflow-y:auto; display:flex; flex-direction:column; }
+    h1.section-title { color:#d13f06; text-shadow:0 3px 18px #f38c008a; margin-bottom:25px; font-weight:900; }
+
+    /* Product / Order cards */
+    #product-list, #order-list {
+      display:flex; flex-wrap:wrap; gap:20px; justify-content:center;
+    }
+    .product-card {
+      background:#eee; border-radius:12px; width:200px; height:250px;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+      padding:10px; box-sizing:border-box;
+    }
+    .product-image { width:100%; height:150px; border-radius:10px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; }
+    .product-price { font-weight:700; margin-bottom:8px; }
+    .btn-add-cart { background:#ff8c00; border:none; color:#fff; padding:8px 12px; border-radius:25px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+    .btn-add-cart:hover { background:#e07b00; }
+
+    /* Profile */
+    #section-profile { max-width:400px; background:white; border-radius:12px; padding:25px; box-shadow:0 2px 10px rgba(0,0,0,0.07); color:#333; display:flex; justify-content:center; align-items:center; }
+    .profile-card { background:#ffffff; padding:30px; border-radius:12px; width:350px; box-shadow:0 6px 18px rgba(0,0,0,0.1); font-family:Arial,sans-serif; }
+    .profile-card h1 { text-align:center; margin-bottom:20px; color:#333; }
+    .profile-card label { font-weight:600; margin-top:10px; display:block; color:#444; }
+    .profile-card input, .profile-card textarea { width:100%; padding:10px; margin-top:5px; border:1px solid #ccc; border-radius:6px; font-size:14px; box-sizing:border-box; }
+    .profile-card textarea { resize:none; height:80px; }
+    .profile-card button { width:100%; padding:10px; margin-top:15px; border:none; border-radius:6px; font-size:15px; cursor:pointer; }
+    #save-profile{ background:#28a745; color:white; }
+    #save-profile:hover{ background:#218838; }
+    #btn-logout{ background:#dc3545; color:white; }
+    #btn-logout:hover{ background:#c82333; }
+
+    /* Place order */
+    #place-order-btn { position:fixed; bottom:30px; right:30px; background:#198754; padding:16px 26px; border-radius:30px; border:none; font-weight:900; font-size:1.1rem; color:white; cursor:pointer; box-shadow:0 4px 16px rgba(25,135,84,0.45); user-select:none; display:flex; align-items:center; gap:10px; transition:background 0.25s ease; z-index:1000; }
+    #place-order-btn:hover{ background:#146c43; }
+
+    @media (max-width:900px){
+      .main-box { flex-direction:column; width:95vw; height:auto; }
+      #sidebar { width:100%; border-radius:22px 22px 0 0; flex-direction:row; padding:10px 0; justify-content:space-around; box-shadow:none; }
+      #sidebar button { padding:10px 0; font-size:0.9rem; justify-content:center; }
+      #content { padding:20px; height:auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-box">
+  <nav id="sidebar">
+    <h2>User Panel</h2>
+    <button id="btn-view-products" class="active"><i class="fa fa-box-open"></i> View Products</button>
+    <button id="btn-view-orders"><i class="fa fa-clipboard-list"></i> My Orders</button>
+    <button id="btn-profile"><i class="fa fa-user-circle"></i> My Profile</button>
+  </nav>
+
+  <main id="content">
+    <!-- Products -->
+    <section id="section-products">
+      <h1 class="section-title">Products</h1>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- Orders -->
+    <section id="section-orders" style="display:none;">
+      <h1 class="section-title">My Orders</h1>
+      <div id="order-list"></div>
+    </section>
+
+    <!-- Profile -->
+    <section id="section-profile" style="display:none;">
+      <div class="profile-card">
+        <h1>My Profile</h1>
+        <form id="profile-form">
+          <label>Name</label><input type="text" id="profile-name" placeholder="Enter your name" required>
+          <label>Phone</label><input type="tel" id="profile-phone" placeholder="Enter phone number" required>
+          <label>Email</label><input type="email" id="profile-email" placeholder="Enter your email" required>
+          <label>Address</label><textarea id="profile-address" placeholder="Enter your address" required></textarea>
+          <button type="submit" id="save-profile">Save Profile</button>
+        </form>
+        <button id="btn-logout">Logout</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button id="place-order-btn" title="Place Order">
+  Place Order <i class="fa fa-shopping-cart"></i>
+</button>
+
+<script>
+const btnViewProducts = document.getElementById("btn-view-products");
+const btnViewOrders = document.getElementById("btn-view-orders");
+const btnProfile = document.getElementById("btn-profile");
+const sectionProducts = document.getElementById("section-products");
+const sectionOrders = document.getElementById("section-orders");
+const sectionProfile = document.getElementById("section-profile");
+
+function resetActive() {
+  btnViewProducts.classList.remove("active");
+  btnViewOrders.classList.remove("active");
+  btnProfile.classList.remove("active");
+}
+function showSection(section) {
+  sectionProducts.style.display="none";
+  sectionOrders.style.display="none";
+  sectionProfile.style.display="none";
+  section.style.display="block";
+}
+
+// Dummy products
+const dummyProducts = [
+  { name:"items 1", price:50, img:"bir.png.webp" },
+  { name:"items 2", price:75, img:"cold.png.webp" },
+  { name:"items 3", price:60, img:"mush.png.webp" },
+  { name:"items 4", price:90, img:"pan.png.webp" },
+  { name:"items 5", price:75, img:"san.png.webp" },
+  { name:"items 6", price:75, img:"veg.png.webp" },
+];
+const productList = document.getElementById("product-list");
+function loadProducts() {
+  productList.innerHTML = "";
+  dummyProducts.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="product-card";
+    card.innerHTML=`<div class="product-image"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" /></div>
+      <div class="product-price">₹${p.price}</div>
+      <div style="text-align:center;font-weight:600;">${p.name}</div>
+      <button class="btn-add-cart" onclick="alert('Added ${p.name} to cart')">Add <i class="fa fa-cart-plus"></i></button>`;
+    productList.appendChild(card);
+  });
+}
+
+// Dummy orders
+const dummyOrders = [
+  { name:"Order 1", price:50, img:"bir.png.webp" },
+  { name:"Order 2", price:75, img:"cold.png.webp" },
+  { name:"Order 3", price:60, img:"mush.png.webp" },
+  { name:"Order 4", price:90, img:"pan.png.webp" },
+ ];
+const orderList = document.getElementById("order-list");
+function loadOrders() {
+  orderList.innerHTML="";
+  dummyOrders.forEach(o=>{
+    const card=document.createElement("div");
+    card.className="product-card";
+    card.innerHTML=`<div class="product-image"><img src="${o.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" /></div>
+      <div class="product-price">₹${o.price}</div>
+      <div style="text-align:center;font-weight:600;">${o.name}</div>`;
+    orderList.appendChild(card);
+  });
+}
+
+// Sidebar clicks
+btnViewProducts.addEventListener("click", ()=>{ resetActive(); btnViewProducts.classList.add("active"); showSection(sectionProducts); loadProducts(); });
+btnViewOrders.addEventListener("click", ()=>{ resetActive(); btnViewOrders.classList.add("active"); showSection(sectionOrders); loadOrders(); });
+btnProfile.addEventListener("click", ()=>{ resetActive(); btnProfile.classList.add("active"); showSection(sectionProfile); });
+
+// Load products by default
+loadProducts();
+</script>
+</body>
+</html>
